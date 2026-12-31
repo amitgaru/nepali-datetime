@@ -12,6 +12,14 @@ class TestStrftime:
         dt = nepali_datetime.date(2077, 2, 32)
         assert dt.strftime("%d-%m-%Y") == "32-02-2077"
 
+    def test_twelve_hour_clock_at_midnight_and_noon(self):
+        for hour, period in [(0, "AM"), (12, "PM")]:
+            dt = nepali_datetime.datetime(2077, 6, 4, hour, 30)
+            assert dt.strftime("%I:%M %p") == "12:30 " + period
+            assert dt.strftime("%i") == "१२"
+            fmt = "%Y-%m-%d %I:%M %p"
+            assert nepali_datetime.datetime.strptime(dt.strftime(fmt), fmt) == dt
+
     def test_strftime_datetime(self):
         dt = nepali_datetime.datetime(2052, 10, 29, 15, 22, 50, 2222)
         assert dt.strftime("%m/%d/%Y %I:%M:%S.%f %p %a %A %U") == "10/29/2052 03:22:50.002222 PM Mon Monday 44"
